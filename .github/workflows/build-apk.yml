@@ -1,12 +1,11 @@
 
-name: Build MCPE Dark Menu APK
+name: Build FFVN Aim Trainer APK
 
 on:
   workflow_dispatch:
   push:
-    paths:
-      - "MCPE-DarkMenu-New-Project.zip"
-      - ".github/workflows/build-apk.yml"
+    branches:
+      - main
 
 permissions:
   contents: read
@@ -18,7 +17,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Set up Java 17
+      - name: Set up Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -29,17 +28,5 @@ jobs:
         with:
           gradle-version: "8.9"
 
-      - name: Extract project
-        run: |
-          unzip -q MCPE-DarkMenu-New-Project.zip
-          test -f MCPE-DarkMenu/app/build.gradle.kts
-
       - name: Build APK
-        working-directory: MCPE-DarkMenu
         run: gradle assembleDebug
-
-      - name: Upload APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: MCPE-DarkMenu-APK
-          path: MCPE-DarkMenu/app/build/outputs/apk/debug/app-debug.apk
